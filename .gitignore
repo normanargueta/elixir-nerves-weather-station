@@ -10,6 +10,8 @@ weather_tracker/.env
 
 # Generated documentation
 **/doc/
+implementation-plan.md
+project-scope.md
 
 # Temporary files
 **/.DS_Store

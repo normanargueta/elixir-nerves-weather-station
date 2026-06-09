@@ -8,6 +8,7 @@ defmodule WeatherTracker.MixProject do
       elixir: "~> 1.15",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
+      compilers: Mix.compilers() ++ [:hologram],
       aliases: aliases(),
       deps: deps(),
       listeners: [Phoenix.CodeReloader]
@@ -59,7 +60,8 @@ defmodule WeatherTracker.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      {:decimal, "~> 2.3.0"}
+      {:decimal, "~> 2.3.0"},
+      {:hologram, "~> 0.9"}
     ]
   end
 

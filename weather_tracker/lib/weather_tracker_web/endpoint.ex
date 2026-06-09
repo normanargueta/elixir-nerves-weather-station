@@ -24,7 +24,7 @@ defmodule WeatherTrackerWeb.Endpoint do
     at: "/",
     from: :weather_tracker,
     gzip: not code_reloading?,
-    only: WeatherTrackerWeb.static_paths()
+    only: ["hologram" | WeatherTrackerWeb.static_paths()]
 
   # Code reloading can be explicitly enabled under the
   # :code_reloader configuration of your endpoint.
@@ -44,5 +44,6 @@ defmodule WeatherTrackerWeb.Endpoint do
   plug Plug.MethodOverride
   plug Plug.Head
   plug Plug.Session, @session_options
+  plug Hologram.Router
   plug WeatherTrackerWeb.Router
 end
