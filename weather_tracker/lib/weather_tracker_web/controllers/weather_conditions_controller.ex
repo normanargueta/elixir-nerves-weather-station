@@ -16,7 +16,7 @@ defmodule WeatherTrackerWeb.WeatherConditionsController do
         |> put_status(:created)
         |> json(weather_condition)
       error ->
-        Logger.warn("Failed to create a weather entry: #{inspect(error)}")
+        Logger.warning("Failed to create a weather entry: #{inspect(error)}")
         conn
         |> put_status(:unprocessable_entity)
         |> json(%{message: "Poorly formatted payload"})

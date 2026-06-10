@@ -7,9 +7,19 @@ defmodule WeatherTracker.WeatherConditions do
   import Ecto.Query
 
   def create_entry(attrs) do
-    %WeatherCondition{}
-    |> WeatherCondition.create_changeset(attrs)
-    |> Repo.insert()
+    result =
+      %WeatherCondition{}
+      |> WeatherCondition.create_changeset(attrs)
+      |> Repo.insert()
+
+    case result do
+      {:ok, reading} ->
+        Hologram.Realtime.broadcast_action(:weather_conditions, :new_reading, reading: reading)
+      _ ->
+        :ok
+    end
+
+    result
   end
 
   def latest do
